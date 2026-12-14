@@ -5,7 +5,11 @@ RUN apk add --no-cache libc6-compat git && \
 WORKDIR /app
 
 FROM base AS source
-RUN git clone --depth 1 --single-branch https://github.com/THU-MAIC/OpenMAIC.git /src
+RUN mkdir /src && cd /src && \
+    git init && \
+    git remote add origin https://github.com/THU-MAIC/OpenMAIC.git && \
+    git fetch --depth 1 origin d710d7219f5a60a845c15e6c291beb73565e8f4f && \
+    git checkout FETCH_HEAD
 
 FROM base AS deps
 RUN apk add --no-cache python3 build-base g++ cairo-dev pango-dev jpeg-dev giflib-dev librsvg-dev
@@ -15,8 +19,10 @@ COPY --from=source /src/scripts/ ./scripts/
 RUN pnpm install --frozen-lockfile --ignore-scripts
 
 FROM base AS builder
-ENV NEXT_PUBLIC_ENABLE_PPTX_IMPORT="true"
+ENV NEXT_PUBLIC_ENABLE_PPTX_IMPORT="true" \
+    NEXT_PUBLIC_MAIC_EDITOR_ENABLED="true"
 COPY --from=source /src/ ./
+COPY overrides/ ./
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/packages ./packages
 RUN NODE_OPTIONS=--max-old-space-size=2048 pnpm run build:packages
