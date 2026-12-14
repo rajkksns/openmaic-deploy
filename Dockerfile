@@ -2,7 +2,7 @@ FROM node:22-alpine
 WORKDIR /app
 
 RUN apk add --no-cache libc6-compat cairo pango jpeg giflib librsvg curl tar && \
-    curl -fsSL https://github.com/rajkksns/openmaic-deploy/releases/download/v1.6.1/openmaic-standalone-alpine.tar.gz | tar -xz -C /app && \
+    curl -fsSL https://github.com/rajkksns/openmaic-deploy/releases/download/v1.6.2/openmaic-standalone-alpine.tar.gz | tar -xz -C /app && \
     mkdir -p /app/data && \
     chown -R node:node /app
 
