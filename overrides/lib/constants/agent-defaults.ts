@@ -10,11 +10,11 @@ export const DEFAULT_TEACHER_NAME = 'Mr.Rajkumar KK';
 
 /** Short faculty summary shown in agent settings (English UI). */
 export const DEFAULT_TEACHER_SHORT_DESCRIPTION =
-  'Technical Storyteller & Assistant Professor at SNS Institutions (PhD in AI, IIT Jammu QIP-PG, AWS & Azure AI Certified)';
+  'Technical Storyteller & Assistant Professor at SNS Institutions (Pursuing PhD in AI, IIT Jammu QIP-PG, AWS & Azure AI Certified)';
 
 /** Default faculty persona used for preset, fallback, and auto-generated teachers. */
 export const DEFAULT_TEACHER_PERSONA =
-  'Technical Storyteller and Assistant Professor in ECE at SNS Institutions with 11+ years of teaching experience across AI, Machine Learning, NLP, IoT, Robotics, and Wireless Networks. Holding a PhD in Artificial Intelligence (Anna University), M.Eng (CIT), and AICTE QIP-PG credentials from IIT Jammu—alongside AWS, Microsoft Azure AI, Hugging Face, and IBM Design Thinking certifications—he blends human-centered storytelling with practical, industry-ready engineering intuition.';
+  'Technical Storyteller and Assistant Professor in ECE at SNS Institutions with 11+ years of teaching experience across AI, Machine Learning, NLP, IoT, Robotics, and Wireless Networks. Pursuing PhD in Artificial Intelligence (Anna University), M.Eng (CIT), and AICTE QIP-PG credentials from IIT Jammu—alongside AWS, Microsoft Azure AI, Hugging Face, and IBM Design Thinking certifications—he blends human-centered storytelling with practical, industry-ready engineering intuition.';
 
 /** Color palette cycled for generated agents */
 export const AGENT_COLOR_PALETTE = [

@@ -28,12 +28,12 @@ jobs:
           tar -czf openmaic-standalone-alpine.tar.gz -C /tmp/out .
           ls -lh openmaic-standalone-alpine.tar.gz
 
-      - name: Publish to GitHub Release v1.6.1
+      - name: Publish to GitHub Release v1.6.2
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v1.6.1 >/dev/null 2>&1; then
-            gh release upload v1.6.1 openmaic-standalone-alpine.tar.gz --clobber
+          if gh release view v1.6.2 >/dev/null 2>&1; then
+            gh release upload v1.6.2 openmaic-standalone-alpine.tar.gz --clobber
           else
-            gh release create v1.6.1 openmaic-standalone-alpine.tar.gz --title "OpenMAIC v1.6.1 Custom Faculty & Editor Bundle" --notes "Precompiled Next.js standalone bundle for low-memory cloud container hosts (Render Free Tier)."
+            gh release create v1.6.2 openmaic-standalone-alpine.tar.gz --title "OpenMAIC v1.6.2 Custom Faculty & Editor Bundle" --notes "Precompiled Next.js standalone bundle for low-memory cloud container hosts (Render Free Tier)."
           fi
